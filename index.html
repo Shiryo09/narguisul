@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narguisul | Tabacaria Street &amp; Headshop</title>
+  <meta name="description" content="Narguisul — Tabacaria street, narguilés, essências, sedas e acessórios da cena urbana. Venda proibida para menores de 18 anos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-narguisul.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Age Verification Modal (+18) -->
+  <div id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="age-gate__card">
+      <div class="age-gate__badge">18+</div>
+      <h2 id="ageGateTitle" class="age-gate__title">ACESSO RESTRITO</h2>
+      <p class="age-gate__text">
+        Conteúdo exclusivo para maiores de 18 anos. Confirma que já tem idade legal para colar com a gente?
+      </p>
+      <div class="age-gate__actions">
+        <button id="ageConfirmBtn" class="btn btn--primary" type="button">Sim, tenho 18+ anos</button>
+        <button id="ageDenyBtn" class="btn btn--ghost" type="button">Não, sair</button>
+      </div>
+      <p id="ageDenyMsg" class="age-gate__deny-msg" hidden>
+        Acesso permitido apenas para maiores de 18 anos, conforme a lei.
+      </p>
+    </div>
+  </div>
+
+  <!-- Top Notice Bar -->
+  <div class="top-bar">
+    <div class="container top-bar__inner">
+      <span class="top-bar__item">
+        <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 8v4M12 16h.01" stroke-linecap="round"/>
+        </svg>
+        Venda proibida para menores de 18 anos
+      </span>
+      <span class="top-bar__sep" aria-hidden="true">/</span>
+      <span>Conveniência &amp; Tabacaria — Retirada no balcão</span>
+    </div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="Narguisul Início">
+        <img src="assets/logo-narguisul.jpg" alt="Logo Narguisul Conveniência &amp; Tabacaria" class="brand__logo" />
+        <div class="brand__text">
+          <span class="brand__name">NARGUISUL</span>
+          <span class="brand__sub">CONVENIÊNCIA &amp; TABACARIA</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#inicio" class="nav__link">Início</a>
+        <a href="#catalogo" class="nav__link">Catálogo</a>
+        <a href="#sobre" class="nav__link">A Cena</a>
+        <a href="#contato" class="nav__link">Contato</a>
+      </nav>
+
+      <div class="header__actions">
+        <button id="cartOpenBtn" class="cart-btn" type="button" aria-label="Abrir sacola">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6h15l-1.5 9h-12z" stroke-linejoin="round"/>
+            <path d="M6 6L5 3H2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9.5" cy="19.5" r="1.5"/>
+            <circle cx="17.5" cy="19.5" r="1.5"/>
+          </svg>
+          <span>Sacola</span>
+          <span id="cartCount" class="cart-btn__badge">0</span>
+        </button>
+
+        <button id="menuToggleBtn" class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid-bg"></div>
+        <div class="hero__glow hero__glow--one"></div>
+        <div class="hero__glow hero__glow--two"></div>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="eyebrow">CULTURA DE RUA • SESSÃO PESADA</span>
+          <h1 class="hero__title">
+            O CORRE CERTO PRA SUA SESSÃO.
+          </h1>
+          <p class="hero__desc">
+            Narguilés de respeito, essências que batem forte, carvão de qualidade e os acessórios que a galera usa no rolê. Sem frescura, só o que funciona de verdade.
+          </p>
+          <div class="hero__cta">
+            <a href="#catalogo" class="btn btn--primary">Ver o Catálogo</a>
+            <a href="#destaque" class="btn btn--outline">Kit da Galera</a>
+          </div>
+          <div class="hero__stats">
+            <div class="stat">
+              <strong>+120</strong>
+              <span>Sabores &amp; Itens</span>
+            </div>
+            <div class="stat">
+              <strong>STREET</strong>
+              <span>Atendimento Direto</span>
+            </div>
+            <div class="stat">
+              <strong>18+</strong>
+              <span>Consumo Consciente</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="showcase-card" id="heroCarousel" aria-roledescription="carousel" aria-label="Produtos mais vendidos">
+            <div class="carousel-header">
+              <div class="showcase-card__tag">MAIS VENDIDOS</div>
+              <div class="carousel-nav">
+                <button id="carouselPrevBtn" class="icon-btn carousel-arrow" type="button" aria-label="Produto anterior">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button id="carouselNextBtn" class="icon-btn carousel-arrow" type="button" aria-label="Próximo produto">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="carousel-viewport">
+              <div class="carousel-track" id="heroCarouselTrack">
+                <button class="carousel-slide" type="button" data-product="narg-triton" aria-label="Ver Narguilé Triton Zip Completo no catálogo">
+                  <img src="assets/products/narg-triton.jpg" alt="Narguilé Triton Zip Completo" class="carousel-slide__img" />
+                  <span class="carousel-slide__name">Narguilé Triton Zip Completo</span>
+                </button>
+
+                <button class="carousel-slide" type="button" data-product="ess-adalya-love66" aria-label="Ver Essência Adalya Love 66 no catálogo">
+                  <img src="assets/products/ess-adalya-love66.jpg" alt="Essência Adalya Love 66" class="carousel-slide__img" />
+                  <span class="carousel-slide__name">Essência Adalya Love 66 (50g)</span>
+                </button>
+
+                <button class="carousel-slide" type="button" data-product="rosh-prohookah" aria-label="Ver Rosh Pro Hookah Gold Phunnel no catálogo">
+                  <img src="assets/products/rosh-prohookah.jpg" alt="Rosh Pro Hookah Gold Phunnel" class="carousel-slide__img" />
+                  <span class="carousel-slide__name">Rosh Pro Hookah Gold Phunnel</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="carousel-dots" id="heroCarouselDots" role="tablist" aria-label="Selecionar destaque">
+              <button class="carousel-dot is-active" type="button" data-slide="0" aria-label="Slide 1"></button>
+              <button class="carousel-dot" type="button" data-slide="1" aria-label="Slide 2"></button>
+              <button class="carousel-dot" type="button" data-slide="2" aria-label="Slide 3"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section id="catalogo" class="section section--alt">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <span class="eyebrow">VITRINE NARGUISUL</span>
+            <h2 class="section__title">CATÁLOGO DE PRODUTOS</h2>
+          </div>
+
+          <div class="catalog-controls">
+            <button id="catMenuToggleBtn" class="cat-menu-btn" type="button" aria-expanded="false" aria-controls="catMenuPanel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+              <span>Departamentos</span>
+              <svg class="cat-menu-btn__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+              </svg>
+              <input id="searchInput" type="search" placeholder="Buscar produto ou sabor..." aria-label="Buscar produto" />
+            </div>
+
+            <select id="sortSelect" class="sort-select" aria-label="Ordenar produtos">
+              <option value="featured">Ordenar: Destaques</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="price-desc">Maior preço</option>
+              <option value="name-asc">Nome (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="catMenuPanel" class="cat-menu-panel" hidden>
+          <div class="cat-menu-panel__head">
+            <span>EXPLORE POR CATEGORIA</span>
+            <button id="catMenuAllBtn" class="btn btn--ghost btn--sm" type="button">Ver todos</button>
+          </div>
+          <div class="categories-grid" id="categoriesGrid">
+            <button class="cat-card" type="button" data-filter="Narguilés">
+              <span class="cat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 3h6M12 3v7M8 10h8l2 10H6l2-10z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <strong>Narguilés</strong>
+              <span>Setups completos e stems</span>
+            </button>
+
+            <button class="cat-card" type="button" data-filter="Essências">
+              <span class="cat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 14c2.5-3 6.5-3 9 0s6.5 3 7-1" stroke-linecap="round"/>
+                  <path d="M4 9c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0" stroke-linecap="round"/>
+                  <path d="M6 19h12" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <strong>Essências</strong>
+              <span>Cítricas, geladas e doces</span>
+            </button>
+
+            <button class="cat-card" type="button" data-filter="Tabacos">
+              <span class="cat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M17 3a4 4 0 0 1 4 4c0 5-4 10-12 14C7 17 5 12 7 7c2-4 6-4 10-4z" stroke-linejoin="round"/>
+                  <path d="M9 15l6-6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <strong>Tabacos &amp; Sedas</strong>
+              <span>Naturais, blunts e piteiras</span>
+            </button>
+
+            <button class="cat-card" type="button" data-filter="Carvões">
+              <span class="cat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3c2 3 5 5.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z" stroke-linejoin="round"/>
+                  <path d="M12 12.5c1 1.2 2 2.2 2 3.5a2 2 0 0 1-4 0c0-1.3.8-2.3 2-3.5z"/>
+                </svg>
+              </span>
+              <strong>Carvões &amp; Roshs</strong>
+              <span>Queima limpa e longa duração</span>
+            </button>
+
+            <button class="cat-card" type="button" data-filter="Acessórios">
+              <span class="cat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <strong>Acessórios</strong>
+              <span>Maçaricos, pegadores e mangueiras</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filtrar por categoria">
+          <button class="filter-tab is-active" type="button" data-category="Todos">Todos</button>
+          <button class="filter-tab" type="button" data-category="Narguilés">Narguilés</button>
+          <button class="filter-tab" type="button" data-category="Essências">Essências</button>
+          <button class="filter-tab" type="button" data-category="Tabacos">Tabacos</button>
+          <button class="filter-tab" type="button" data-category="Carvões">Carvões</button>
+          <button class="filter-tab" type="button" data-category="Acessórios">Acessórios</button>
+        </div>
+
+        <div id="productGrid" class="product-grid" aria-live="polite"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <p>Nenhum item encontrado para essa busca.</p>
+          <button id="resetFiltersBtn" class="btn btn--outline" type="button">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Highlight -->
+    <section id="destaque" class="section">
+      <div class="container">
+        <div class="feature-banner">
+          <div class="feature-banner__content">
+            <span class="eyebrow">COMBO DO ROLÊ</span>
+            <h2 class="section__title">KIT SESSÃO STREET</h2>
+            <p class="feature-banner__text">
+              Feito pra quem não quer perder tempo montando peça por peça. Setup resistente, puxada solta e pronto pra acompanhar a galera em qualquer lugar.
+            </p>
+            <ul class="feature-list">
+              <li>Stem em alumínio reforçado com respiro rápido</li>
+              <li>Rosh phunnel que segura bem o calor</li>
+              <li>Mangueira lavável + piteira estilizada</li>
+            </ul>
+            <button class="btn btn--primary" id="addFeaturedKitBtn" type="button">
+              Adicionar Kit à Sacola — R$ 429,90
+            </button>
+          </div>
+          <div class="feature-banner__badge-box">
+            <div class="edition-box">
+              <span>COMBO PROMOCIONAL</span>
+              <strong>20% OFF</strong>
+              <small>Enquanto durar o estoque</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Pillars -->
+    <section id="sobre" class="section section--alt">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <span class="eyebrow">NOSSA PEGADA</span>
+          <h2 class="section__title">POR QUE COLAR NA NARGUISUL?</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-card__num">01</div>
+            <h3>Curadoria de Rua</h3>
+            <p>Só entra no catálogo o que a galera realmente curte, testa e aprova no dia a dia.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-card__num">02</div>
+            <h3>Estoque Sempre Fresco</h3>
+            <p>Essências, tabacos e carvões guardados do jeito certo pra manter o aroma e a queima no ponto.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-card__num">03</div>
+            <h3>Papo Reto</h3>
+            <p>Tá montando o primeiro setup ou quer trocar o rosh? A gente indica o que combina sem enrolação.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact (Placeholder / Non-sensitive) -->
+    <section id="contato" class="section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">CHAMA NO BALCÃO</span>
+          <h2 class="section__title">ATENDIMENTO &amp; HORÁRIOS</h2>
+          <p class="contact-info__desc">
+            Dúvidas sobre sabores, combos ou disponibilidade? Manda um salve pra equipe.
+          </p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <strong>Endereço</strong>
+              <span>Rua da Galera, 420 — Centro</span>
+            </div>
+            <div class="info-item">
+              <strong>Horário de Funcionamento</strong>
+              <span>Seg a Sáb: 13h às 22h • Dom: 15h às 20h</span>
+            </div>
+            <div class="info-item">
+              <strong>E-mail</strong>
+              <span>contato@narguisul.com.br</span>
+            </div>
+          </div>
+
+          <div class="contact-social">
+            <a
+              href="https://www.instagram.com/narguisul/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn social-btn--instagram"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4.5"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+              <div>
+                <strong>Instagram</strong>
+                <span>@narguisul</span>
+              </div>
+            </a>
+
+            <!-- Troque 5500000000000 pelo seu número com DDD (ex: 5584999999999) -->
+            <a
+              href="https://wa.me/5500000000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn social-btn--whatsapp"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.5A8.5 8.5 0 1 1 21 11.5z" stroke-linejoin="round"/>
+                <path d="M9.5 9.5c.3 1.8 2.2 3.7 4 4l1.2-1.2a.8.8 0 0 1 .9-.1l1.4.7a.8.8 0 0 1 .4.9c-.3 1-1.3 1.7-2.4 1.6-2.9-.3-5.6-3-5.9-5.9-.1-1.1.6-2.1 1.6-2.4a.8.8 0 0 1 .9.4l.7 1.4a.8.8 0 0 1-.1.9L9.5 9.5z" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>WhatsApp</strong>
+                <span>Chamar no atendimento</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+          <h3>Manda sua mensagem</h3>
+          <div class="form-group">
+            <label for="contactName">Seu nome ou vulgo</label>
+            <input id="contactName" type="text" placeholder="Como podemos te chamar?" required />
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Assunto</label>
+            <select id="contactSubject">
+              <option value="duvida">Dúvida sobre produtos</option>
+              <option value="setup">Montagem de setup</option>
+              <option value="sugestao">Sugestão de sabor/item</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Mensagem</label>
+            <textarea id="contactMessage" rows="4" placeholder="Conta aí o que você procura..." required></textarea>
+          </div>
+          <button class="btn btn--primary btn--full" type="submit">Enviar Mensagem</button>
+          <p id="contactFeedback" class="form-feedback" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="brand__name">NARGUISUL</div>
+        <p class="footer__copy">Conveniência &amp; Tabacaria.</p>
+      </div>
+      <p class="footer__legal">
+        Proibida a venda de produtos fumígenos para menores de 18 anos. Aprecie com responsabilidade.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cartOverlay" class="drawer-overlay" hidden></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Sacola de compras" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2>SUA SACOLA</h2>
+      <button id="cartCloseBtn" class="icon-btn" type="button" aria-label="Fechar sacola">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="cart-drawer__items"></div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">R$ 0,00</strong>
+      </div>
+      <button id="checkoutDemoBtn" class="btn btn--primary btn--full" type="button">
+        Finalizar Pedido
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Quick View Modal -->
+  <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__card">
+      <button id="modalCloseBtn" class="icon-btn modal__close" type="button" aria-label="Fechar detalhes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div id="modalBody" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
